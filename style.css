@@ -1,0 +1,264 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #0a0a0f;
+  font-family: 'Inter', sans-serif;
+  color: #e0e0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+/* ── Animated starry background ── */
+.bg-animation {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(160, 180, 255, 0.15);
+  animation: drift 20s infinite alternate ease-in-out;
+}
+
+.star:nth-child(1) { width: 300px; height: 300px; top: -80px; left: -80px; animation-duration: 18s; }
+.star:nth-child(2) { width: 200px; height: 200px; top: 50%; right: -60px; animation-duration: 24s; }
+.star:nth-child(3) { width: 150px; height: 150px; bottom: 80px; left: 30%; animation-duration: 20s; }
+.star:nth-child(4) { width: 400px; height: 400px; bottom: -120px; right: -100px; animation-duration: 30s; }
+.star:nth-child(5) { width: 100px; height: 100px; top: 40%; left: 10%; animation-duration: 15s; }
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(30px, 20px) scale(1.05); }
+}
+
+/* ── Main container ── */
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  padding: 2rem 1.5rem;
+}
+
+/* ── Header ── */
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, #a0b8ff, #e0c8ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tagline {
+  font-size: 0.85rem;
+  color: #6e7a9a;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* ── Search ── */
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1.2rem;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: #12121e;
+  border: 1px solid #2a2a40;
+  border-radius: 10px;
+  color: #e0e0f0;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.search-box input:focus {
+  border-color: #5060c0;
+}
+
+.search-box input::placeholder {
+  color: #444466;
+}
+
+.search-box button {
+  padding: 0.75rem 1.3rem;
+  background: #3a4acc;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.1s;
+}
+
+.search-box button:hover { background: #4a5adc; }
+.search-box button:active { transform: scale(0.97); }
+
+/* ── Error ── */
+.error {
+  text-align: center;
+  color: #e06060;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem;
+  background: #1e0f0f;
+  border: 1px solid #5a2020;
+  border-radius: 8px;
+}
+
+.hidden { display: none !important; }
+
+/* ── Weather Card ── */
+.weather-card {
+  background: rgba(15, 15, 28, 0.85);
+  border: 1px solid #1e2040;
+  border-radius: 20px;
+  padding: 1.8rem;
+  backdrop-filter: blur(12px);
+  animation: fadeUp 0.4s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Location row ── */
+.location-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.2rem;
+}
+
+#city-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #c8d4ff;
+}
+
+.muted {
+  font-size: 0.8rem;
+  color: #505880;
+  margin-top: 3px;
+}
+
+.weather-icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+/* ── Temperature ── */
+.temp-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+#temperature {
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: #ffffff;
+  letter-spacing: -2px;
+}
+
+.unit-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.unit-toggle button {
+  background: transparent;
+  border: 1px solid #2a2a50;
+  color: #505880;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.unit-toggle button.active {
+  border-color: #5060c0;
+  color: #a0b0ff;
+  background: #1a1e3a;
+}
+
+.description {
+  font-size: 1rem;
+  color: #7080b0;
+  text-transform: capitalize;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.5px;
+}
+
+/* ── Stats grid ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 1.2rem;
+}
+
+.stat-card {
+  background: #0d0d1a;
+  border: 1px solid #1a1a30;
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: #505878;
+  letter-spacing: 0.3px;
+}
+
+.stat-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #c0ccff;
+}
+
+/* ── Sunrise/Sunset ── */
+.sun-row {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid #1a1a30;
+  font-size: 0.82rem;
+  color: #6070a0;
+}
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.72rem;
+  color: #2e3050;
+  letter-spacing: 0.5px;
+}

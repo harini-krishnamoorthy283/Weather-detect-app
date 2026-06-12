@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkyCast — Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="bg-animation">
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+    <div class="star"></div><div class="star"></div>
+  </div>
+
+  <div class="container">
+
+    <header>
+      <h1>🌦 SkyCast</h1>
+      <p class="tagline">Real-time weather, beautifully displayed</p>
+    </header>
+
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Enter city name..." />
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <div id="error-msg" class="error hidden">⚠ City not found. Try again.</div>
+
+    <div id="weather-card" class="weather-card hidden">
+
+      <div class="location-row">
+        <div>
+          <h2 id="city-name">—</h2>
+          <p id="country-date" class="muted">—</p>
+        </div>
+        <div class="weather-icon" id="weather-icon">🌤</div>
+      </div>
+
+      <div class="temp-row">
+        <span id="temperature">—</span>
+        <div class="unit-toggle">
+          <button id="celsiusBtn" class="active">°C</button>
+          <button id="fahrenheitBtn">°F</button>
+        </div>
+      </div>
+
+      <p id="description" class="description">—</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">💧 Humidity</span>
+          <span class="stat-value" id="humidity">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">🌬 Wind</span>
+          <span class="stat-value" id="wind">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">👁 Visibility</span>
+          <span class="stat-value" id="visibility">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">🌡 Feels Like</span>
+          <span class="stat-value" id="feels-like">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">📊 Pressure</span>
+          <span class="stat-value" id="pressure">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">☁ Cloud Cover</span>
+          <span class="stat-value" id="clouds">—</span>
+        </div>
+      </div>
+
+      <div class="sun-row">
+        <div class="sun-item">🌅 Sunrise: <span id="sunrise">—</span></div>
+        <div class="sun-item">🌇 Sunset: <span id="sunset">—</span></div>
+      </div>
+
+    </div>
+
+    <p class="footer">Powered by OpenWeatherMap API</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
